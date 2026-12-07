@@ -1,5 +1,4 @@
 # Vibration-Digital-Twin
-
 振動數位孿生模型 v1
 
 檔案內容
