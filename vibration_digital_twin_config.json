@@ -1,0 +1,42 @@
+{
+  "model_name": "Vibration Digital Twin - Normal Baseline v1",
+  "model_type": "normal-baseline statistical anomaly detector",
+  "features": [
+    "X5_Kurtosis",
+    "X7_CrestFactor",
+    "X2_Peak",
+    "X1_RMS"
+  ],
+  "training_source": "feature_normal.csv",
+  "training_samples": 20,
+  "threshold_rule": "feature_value > normal_mean + 3 * sample_std",
+  "decision_rule": "ALERT if any selected feature exceeds its upper control limit; otherwise NORMAL",
+  "normal_baseline": {
+    "X5_Kurtosis": {
+      "mean": 3.3721184,
+      "std": 0.03557228799057226,
+      "upper_limit_3sigma": 3.478835263971717
+    },
+    "X7_CrestFactor": {
+      "mean": 2.982572,
+      "std": 0.054502528189549405,
+      "upper_limit_3sigma": 3.146079584568648
+    },
+    "X2_Peak": {
+      "mean": 1196.4565185999998,
+      "std": 29.16276200065751,
+      "upper_limit_3sigma": 1283.9448046019722
+    },
+    "X1_RMS": {
+      "mean": 401.1248458,
+      "std": 4.609553985882699,
+      "upper_limit_3sigma": 414.9535077576481
+    }
+  },
+  "limitations": [
+    "Only 20 normal baseline blocks are available; limits are provisional.",
+    "The 20 comparison blocks are not independent validation data.",
+    "This is a statistical anomaly detector, not a root-cause/fault-type classifier.",
+    "X3_PeakToPeak was excluded because the comparison file is fixed at 4095, consistent with possible ADC saturation; verify raw waveform and ADC range."
+  ]
+}
